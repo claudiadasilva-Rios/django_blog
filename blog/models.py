@@ -42,13 +42,12 @@ class User(AbstractUser):
 
 
 class PostManager(models.Manager):
-    # Garante que 'Post' apagado `is_deleted=True` nunca seja usado
-    # Garante que 'Post' "não apagado", mas, de 'User' "apagado" nunca seja usado
+    # Manager de 'post'
     def get_queryset(self):
         return super().get_queryset().filter(
-            is_deleted=False,
-            # Dois underlines (__) são para acessar campos de entidades relacionadas.
-            user__is_deleted=False
+            is_deleted=False,                   # Não mostra post se apagado
+            user__is_deleted=False,             # Não mostra post se usuário apagado
+            created_at__lte=timezone.now()      # Não mostra post se do futuro
         )
 
 
@@ -69,6 +68,7 @@ class Post(models.Model):
     thumbnail = models.URLField('Miniatura (URL)')
     textbody = models.TextField('Texto do post')
     views = models.IntegerField('Visualizações', default=0)
+    is_comment= models.BooleanField('Permitir comentários', default=True)
     is_active = models.BooleanField('Ativo', default=True)
     is_deleted = models.BooleanField('Excluído', default=False)
 
