@@ -1,12 +1,29 @@
+# blog\models.py
+
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
 from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
+from django.templatetags.static import static
+import uuid
+
+
+def profile_image_path(instance, filename):
+
+    # Obtém a extensão original do arquivo
+    extension = filename.rsplit('.', 1)[-1].lower()
+
+    # Gera um nome único para a imagem
+    filename = f'{uuid.uuid4().hex}.{extension}'
+
+    return f'profiles/{filename}'
+
 
 class UserManager(BaseUserManager):
     # Garante que 'User' apagado `is_deleted=True` nunca seja usado
     def get_queryset(self):
         return super().get_queryset().filter(is_deleted=False)
+
 
 class User(AbstractUser):
     # Usuário personalizado
@@ -22,7 +39,7 @@ class User(AbstractUser):
     birth_date = models.DateField('Data de nascimento', null=True, blank=True)
 
     # Thumbnail
-    image = models.ImageField('Foto de perfil', upload_to='profiles/', null=True, blank=True)
+    image = models.ImageField('Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
 
     # Dados adicionais
     metadata = models.TextField('Informações', null=True, blank=True)
@@ -33,26 +50,51 @@ class User(AbstractUser):
     objects = UserManager()             # Por padrão, só 'User' não apagado
     all_objects = models.Manager()      # Permite acesso irrestrito, incluindo 'User' apagado
 
+    # Se não tem imagem de perfil, usa a imagem padrão
+    # Use `user.image_url` para esse recurso
+    @property
+    def image_url(self):
+        if self.image and hasattr(self.image, 'url'):
+            return self.image.url
+        return static('img/anonimous.jpg')
+
     class Meta:
         verbose_name = 'Usuário'
         verbose_name_plural = 'Usuários'
+
+    def save(self, *args, **kwargs):
+
+        # Recupera a imagem atualmente armazenada
+        old_image = None
+
+        if self.pk:
+            old_image = User.all_objects.filter(
+                pk=self.pk
+            ).values_list('image', flat=True).first()
+
+        # Salva o usuário e a nova imagem
+        super().save(*args, **kwargs)
+
+        # Remove a imagem anterior, caso tenha sido substituída
+        if old_image and old_image != self.image.name:
+            self.image.storage.delete(old_image)
 
     def __str__(self):
         return self.name
 
 
 class PostManager(models.Manager):
-    # Manager de 'post'
+    # Garante que posts apagados, agendados ou de usuários
+    # apagados nunca sejam utilizados nas consultas padrão.
     def get_queryset(self):
         return super().get_queryset().filter(
-            is_deleted=False,                   # Não mostra post se apagado
-            user__is_deleted=False,             # Não mostra post se usuário apagado
-            created_at__lte=timezone.now()      # Não mostra post se do futuro
+            is_deleted=False,
+            user__is_deleted=False,
+            created_at__lte=timezone.now()
         )
 
 
 class Post(models.Model):
-    # Modela a entidade 'Post'
 
     # Chave estrangeira para a entidade 'User' do Django
     user = models.ForeignKey(
@@ -62,13 +104,13 @@ class Post(models.Model):
         verbose_name='Autor'
     )
 
+    # Modela a entidade 'Post'
     title = models.CharField('Título', max_length=127)
     summary = models.CharField('Resumo', max_length=255)
     created_at = models.DateTimeField('Criado em', default=timezone.now)
     thumbnail = models.URLField('Miniatura (URL)')
     textbody = models.TextField('Texto do post')
     views = models.IntegerField('Visualizações', default=0)
-    is_comment= models.BooleanField('Permitir comentários', default=True)
     is_active = models.BooleanField('Ativo', default=True)
     is_deleted = models.BooleanField('Excluído', default=False)
 
@@ -81,3 +123,4 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+ 
