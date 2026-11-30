@@ -9,3 +9,5 @@ from .post_detail import post_detail
 from .login import login_view
 
 from .profile import profile, edit_profile
+
+from .register import register

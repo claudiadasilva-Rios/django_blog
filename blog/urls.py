@@ -15,6 +15,8 @@ urlpatterns = [
     
     # Login do usuário
     path('login/', views.login_view, name='login'),
+
+    path('register/', views.register, name='register'),
     
     # Perfil do usuário logado
     path('profile/', views.profile, name='profile'),
