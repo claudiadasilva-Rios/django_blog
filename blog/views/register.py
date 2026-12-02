@@ -54,6 +54,12 @@ def register(request):
 
         'register.html',
 
-        {'form': form}
+        {
+
+            'form': form,
+
+            'page_title': "Criar conta"                                     
+
+        }
 
     )

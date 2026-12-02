@@ -30,4 +30,5 @@ urlpatterns = [
         PasswordChangeView.as_view(),
         name='password_change'
     ),
+      path ('policies/', views.policies, name='policies'),
 ]

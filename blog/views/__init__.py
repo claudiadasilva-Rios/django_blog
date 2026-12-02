@@ -11,3 +11,5 @@ from .login import login_view
 from .profile import profile, edit_profile
 
 from .register import register
+
+from .policies import policies
