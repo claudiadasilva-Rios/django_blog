@@ -4,7 +4,9 @@
 
 {% block content %}
 
-{#<h2 class="mb-4">Editar perfil</h2>#}
+{# <h2 class="mb-4">Editar perfil</h2> #}
+
+<p>Altere somente os campos necessários para editar seu perfil. Deixe os outros como estão...</p>
 
 <div class="container-form">
     <form method="POST" enctype="multipart/form-data">
@@ -20,7 +22,7 @@
             {% if field.name == 'image' %}
                 {% if field.value %}
                     <div class="mb-2 text-center profile-edit-image">
-                        <img src="{{ field.value.url|default:default_image }}" alt="Foto atual" class="img-thumbnail">
+                        <img src="{{ field.value.url }}" alt="Foto atual" class="img-thumbnail">
                     </div>
                 {% endif %}
             {% endif %}

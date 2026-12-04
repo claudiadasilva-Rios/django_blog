@@ -1,5 +1,5 @@
 // Fecha os alerts após 10 segundos
-document.querySelectorAll('.alert').forEach(alert => {
+document.querySelectorAll('.alert-dismissible').forEach(alert => {
     setTimeout(() => { bootstrap.Alert.getOrCreateInstance(alert).close(); }, 10000);
 });
 
@@ -62,4 +62,11 @@ document.addEventListener("DOMContentLoaded", function () {
         checkWrapper.appendChild(clearCheckbox);
         checkWrapper.appendChild(clearLabel);
     }
+});
+var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+
+var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+
+    return new bootstrap.Popover(popoverTriggerEl)
+
 });
