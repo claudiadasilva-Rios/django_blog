@@ -1,0 +1,937 @@
+
+{% extends '_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    .pagina-galeria {
+        font-family: Arial, sans-serif;
+        background: #f8f9fc;
+        color: #17243b;
+    }
+
+    .pagina-galeria * {
+        box-sizing: border-box;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .pagina-galeria .banner-galeria {
+        background:
+            linear-gradient(rgba(23,36,59,0.75),
+                            rgba(23,36,59,0.85)),
+            url("{% static 'img/banner.jpg' %}") center/cover;
+
+        padding: 90px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .pagina-galeria .banner-galeria h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .pagina-galeria .banner-galeria p {
+        max-width: 750px;
+        margin: auto;
+        font-size: 19px;
+        line-height: 1.7;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .pagina-galeria .galeria-container {
+        max-width: 1350px;
+        margin: auto;
+        padding: 65px 25px;
+    }
+
+    .pagina-galeria .titulo-galeria {
+        text-align: center;
+        font-size: 34px;
+        margin-bottom: 15px;
+    }
+
+    .pagina-galeria .subtitulo-galeria {
+        text-align: center;
+        color: #666;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+    }
+
+    /* FILTROS */
+
+    .pagina-galeria .filtros-galeria {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .pagina-galeria .filtro-galeria {
+        background: white;
+        color: #17243b;
+        border: 1px solid #17243b;
+        border-radius: 25px;
+        padding: 12px 22px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .pagina-galeria .filtro-galeria:hover,
+    .pagina-galeria .filtro-galeria.ativo {
+        background: #17243b;
+        color: white;
+    }
+
+    /* GRID DE FOTOS */
+
+    .pagina-galeria .galeria-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .pagina-galeria .foto-galeria {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 300px;
+        padding: 0;
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #eaf0f6;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    }
+
+    .pagina-galeria .foto-galeria[hidden] {
+        display: none;
+    }
+
+    .pagina-galeria .foto-galeria img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .pagina-galeria .foto-galeria:hover img {
+        transform: scale(1.08);
+    }
+
+    /* LEGENDA SOBRE A FOTO */
+
+    .pagina-galeria .foto-legenda {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 45px 20px 20px;
+        background: linear-gradient(transparent, rgba(0,0,0,0.85));
+        color: white;
+        text-align: left;
+    }
+
+    .pagina-galeria .foto-legenda h3 {
+        font-size: 21px;
+        color: white;
+        margin: 0 0 5px;
+    }
+
+    .pagina-galeria .foto-legenda p {
+        font-size: 14px;
+        color: #eee;
+        margin: 0;
+    }
+
+    .pagina-galeria .ampliar {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0,0,0,0.55);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+    }
+
+    /* VISUALIZADOR DE IMAGENS */
+
+    .pagina-galeria .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(0,0,0,0.94);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 60px;
+    }
+
+    .pagina-galeria .lightbox[hidden] {
+        display: none;
+    }
+
+    .pagina-galeria .lightbox img {
+        max-width: 90%;
+        max-height: 75vh;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
+    .pagina-galeria .lightbox-legenda {
+        color: white;
+        font-size: 19px;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .pagina-galeria .fechar-lightbox {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        color: white;
+        background: transparent;
+        border: none;
+        font-size: 42px;
+        cursor: pointer;
+    }
+
+    .pagina-galeria .anterior,
+    .pagina-galeria .proxima {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.15);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        width: 48px;
+        height: 48px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .pagina-galeria .anterior {
+        left: 15px;
+    }
+
+    .pagina-galeria .proxima {
+        right: 15px;
+    }
+
+    .pagina-galeria .anterior:hover,
+    .pagina-galeria .proxima:hover {
+        background: rgba(255,255,255,0.35);
+    }
+
+    /* INSTAGRAM */
+
+    .pagina-galeria .instagram-galeria {
+        background: #eaf0f6;
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .pagina-galeria .instagram-galeria h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .pagina-galeria .instagram-galeria p {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .pagina-galeria .botao-instagram {
+        display: inline-block;
+        background: linear-gradient(
+            45deg, #f09433, #dc2743, #bc1888
+        );
+        color: white;
+        padding: 15px 28px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    /* CONTATO FINAL */
+
+    .pagina-galeria .contato-galeria {
+        background: #17243b;
+        color: white;
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .pagina-galeria .contato-galeria h2 {
+        font-size: 34px;
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .pagina-galeria .contato-galeria p {
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .pagina-galeria .botao-orcamento {
+        display: inline-block;
+        background: #218c53;
+        color: white;
+        padding: 16px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .pagina-galeria .botao-orcamento:hover {
+        background: #176b3e;
+        color: white;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 600px) {
+
+        .pagina-galeria .galeria-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pagina-galeria .galeria-container {
+            padding: 40px 15px;
+        }
+
+        .pagina-galeria .foto-galeria {
+            height: 260px;
+        }
+
+        .pagina-galeria .titulo-galeria {
+            font-size: 28px;
+        }
+
+        .pagina-galeria .filtro-galeria {
+            font-size: 13px;
+            padding: 10px 15px;
+        }
+
+        .pagina-galeria .lightbox {
+            padding: 45px 15px;
+        }
+
+        .pagina-galeria .lightbox img {
+            max-width: 100%;
+        }
+
+        .pagina-galeria .anterior,
+        .pagina-galeria .proxima {
+            width: 35px;
+            height: 35px;
+            font-size: 20px;
+        }
+
+    }
+
+</style>
+
+<div class="pagina-galeria">
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="banner-galeria">
+
+        <h1>Galeria de Fotos</h1>
+
+        <p>
+            Conheça nossos serviços e inspire-se para
+            transformar sua próxima festa em uma
+            celebração inesquecível.
+        </p>
+
+    </section>
+
+    <!-- GALERIA PRINCIPAL -->
+
+    <section class="galeria-container">
+
+        <h2 class="titulo-galeria">
+            Momentos que merecem ser lembrados
+        </h2>
+
+        <p class="subtitulo-galeria">
+            Confira nossos serviços, estruturas e eventos.
+            Clique nas imagens para ampliar.
+        </p>
+
+        <!-- FILTROS -->
+
+        <div class="filtros-galeria">
+
+            <button type="button"
+                    class="filtro-galeria ativo"
+                    data-filtro="todos"
+                    aria-pressed="true">
+                Todas as fotos
+            </button>
+
+            <button type="button"
+                    class="filtro-galeria"
+                    data-filtro="buffet"
+                    aria-pressed="false">
+                Buffet
+            </button>
+
+            <button type="button"
+                    class="filtro-galeria"
+                    data-filtro="estacoes"
+                    aria-pressed="false">
+                Estações gastronômicas
+            </button>
+
+            <button type="button"
+                    class="filtro-galeria"
+                    data-filtro="brinquedos"
+                    aria-pressed="false">
+                Brinquedos
+            </button>
+
+            <button type="button"
+                    class="filtro-galeria"
+                    data-filtro="locacoes"
+                    aria-pressed="false">
+                Locações
+            </button>
+
+            <button type="button"
+                    class="filtro-galeria"
+                    data-filtro="eventos"
+                    aria-pressed="false">
+                Eventos
+            </button>
+
+        </div>
+
+        <!-- FOTOS -->
+
+        <div class="galeria-grid">
+
+            <!-- BUFFET -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="buffet">
+
+                <img src="{% static 'img/buffet.jpg' %}"
+                     alt="Buffet completo"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Buffet completo</h3>
+                    <p>Gastronomia para eventos</p>
+                </div>
+
+            </button>
+
+            <!-- TRENZINHO -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/lanches.jpg' %}"
+                     alt="Trenzinho de lanches"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Trenzinho de lanches</h3>
+                    <p>Diversidade e sabor</p>
+                </div>
+
+            </button>
+
+            <!-- PIPOCA E ALGODÃO DOCE -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/pipoca.jpg' %}"
+                     alt="Pipoca e algodão doce"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Pipoca e algodão doce</h3>
+                    <p>Preparados na hora</p>
+                </div>
+
+            </button>
+
+            <!-- BRINQUEDOS -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="brinquedos">
+
+                <img src="{% static 'img/brinquedos.jpg' %}"
+                     alt="Brinquedos para festas"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Brinquedos</h3>
+                    <p>Diversão para sua festa</p>
+                </div>
+
+            </button>
+
+            <!-- TOALHAS -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="locacoes">
+
+                <img src="{% static 'img/locacoes.jpg' %}"
+                     alt="Toalhas de mesa"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Locação de toalhas</h3>
+                    <p>Elegância em cada detalhe</p>
+                </div>
+
+            </button>
+
+            <!-- OPEN BAR -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/openbar.jpg' %}"
+                     alt="Open bar"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Open bar</h3>
+                    <p>Bebidas e drinks especiais</p>
+                </div>
+
+            </button>
+
+            <!-- PANQUECAS -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/panqueca.jpg' %}"
+                     alt="Estação de panquecas"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Estação de panquecas</h3>
+                    <p>Estações gastronômicas</p>
+                </div>
+
+            </button>
+
+            <!-- CASCATA DE CHOCOLATE -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/chocolate.jpg' %}"
+                     alt="Cascata de chocolate"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Cascata de chocolate</h3>
+                    <p>Momentos deliciosos</p>
+                </div>
+
+            </button>
+
+            <!-- HOT DOG -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="estacoes">
+
+                <img src="{% static 'img/hotdog.jpg' %}"
+                     alt="Monte seu hot dog"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Monte seu hot dog</h3>
+                    <p>Uma experiência personalizada</p>
+                </div>
+
+            </button>
+
+            <!-- EQUIPE -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="eventos">
+
+                <img src="{% static 'img/equipe.jpg' %}"
+                     alt="Equipe para eventos"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Nossa equipe</h3>
+                    <p>Dedicação e compromisso</p>
+                </div>
+
+            </button>
+
+            <!-- EVENTO 1 -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="eventos">
+
+                <img src="{% static 'img/evento1.jpg' %}"
+                     alt="Festa realizada pela TNT"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Festas e comemorações</h3>
+                    <p>Momentos especiais</p>
+                </div>
+
+            </button>
+
+            <!-- EVENTO 2 -->
+
+            <button type="button" class="foto-galeria"
+                    data-categoria="eventos">
+
+                <img src="{% static 'img/evento2.jpg' %}"
+                     alt="Evento realizado pela TNT"
+                     loading="lazy">
+
+                <span class="ampliar">+</span>
+
+                <div class="foto-legenda">
+                    <h3>Eventos especiais</h3>
+                    <p>TNT Festas e Eventos</p>
+                </div>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- VISUALIZADOR DE FOTOS -->
+
+    <div class="lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Visualizador de fotos"
+         hidden>
+
+        <button type="button"
+                class="fechar-lightbox"
+                aria-label="Fechar">
+            &times;
+        </button>
+
+        <button type="button"
+                class="anterior"
+                aria-label="Foto anterior">
+            &#10094;
+        </button>
+
+        <img class="imagem-ampliada" alt="">
+
+        <button type="button"
+                class="proxima"
+                aria-label="Próxima foto">
+            &#10095;
+        </button>
+
+        <div class="lightbox-legenda"></div>
+
+    </div>
+
+    <!-- INSTAGRAM -->
+
+    <section class="instagram-galeria">
+
+        <h2>Acompanhe nossos eventos</h2>
+
+        <p>
+            Confira mais fotos, vídeos, novidades e
+            promoções em nosso Instagram.
+        </p>
+
+        <a href="https://www.instagram.com/tntfestaseeventos/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="botao-instagram">
+
+            Siga @tntfestaseeventos
+
+        </a>
+
+    </section>
+
+    <!-- CONTATO FINAL -->
+
+    <section class="contato-galeria">
+
+        <h2>Sua festa pode ser a próxima!</h2>
+
+        <p>
+            Conte com a TNT Festas e Eventos para
+            tornar sua comemoração ainda mais especial.
+        </p>
+
+        <a href="/contato/" class="botao-orcamento">
+            Solicite seu orçamento
+        </a>
+
+    </section>
+
+</div>
+
+<script>
+
+    (() => {
+
+        const pagina = document.querySelector(".pagina-galeria");
+
+        const filtros = pagina.querySelectorAll(".filtro-galeria");
+
+        const fotos = Array.from(
+            pagina.querySelectorAll(".foto-galeria")
+        );
+
+        const lightbox = pagina.querySelector(".lightbox");
+
+        const imagem = pagina.querySelector(".imagem-ampliada");
+
+        const legenda = pagina.querySelector(".lightbox-legenda");
+
+        const fechar = pagina.querySelector(".fechar-lightbox");
+
+        const anterior = pagina.querySelector(".anterior");
+
+        const proxima = pagina.querySelector(".proxima");
+
+        let fotosVisiveis = [...fotos];
+
+        let indiceAtual = 0;
+
+        let ultimoFoco = null;
+
+        let overflowAnterior = "";
+
+        // FILTRAR FOTOS
+
+        filtros.forEach(botao => {
+
+            botao.addEventListener("click", () => {
+
+                filtros.forEach(item => {
+                    item.classList.remove("ativo");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                botao.classList.add("ativo");
+                botao.setAttribute("aria-pressed", "true");
+
+                const categoria = botao.dataset.filtro;
+
+                fotos.forEach(foto => {
+
+                    foto.hidden = !(
+                        categoria === "todos" ||
+                        foto.dataset.categoria === categoria
+                    );
+
+                });
+
+                fotosVisiveis = fotos.filter(foto => !foto.hidden);
+
+            });
+
+        });
+
+        // EXIBIR FOTO AMPLIADA
+
+        function mostrarFoto() {
+
+            const foto = fotosVisiveis[indiceAtual];
+
+            if (!foto) return;
+
+            const fotoOriginal = foto.querySelector("img");
+
+            imagem.src = fotoOriginal.src;
+
+            imagem.alt = fotoOriginal.alt;
+
+            legenda.textContent =
+                foto.querySelector("h3").textContent +
+                " — " +
+                (indiceAtual + 1) +
+                " de " +
+                fotosVisiveis.length;
+
+        }
+
+        // ABRIR VISUALIZADOR
+
+        fotos.forEach(foto => {
+
+            foto.addEventListener("click", () => {
+
+                indiceAtual = fotosVisiveis.indexOf(foto);
+
+                ultimoFoco = foto;
+
+                overflowAnterior = document.body.style.overflow;
+
+                mostrarFoto();
+
+                lightbox.hidden = false;
+
+                document.body.style.overflow = "hidden";
+
+                fechar.focus();
+
+            });
+
+        });
+
+        // FECHAR VISUALIZADOR
+
+        function fecharGaleria() {
+
+            lightbox.hidden = true;
+
+            document.body.style.overflow = overflowAnterior;
+
+            if (ultimoFoco) {
+                ultimoFoco.focus();
+            }
+
+        }
+
+        fechar.addEventListener("click", fecharGaleria);
+
+        // FOTO ANTERIOR
+
+        function fotoAnterior() {
+
+            indiceAtual =
+                (indiceAtual - 1 + fotosVisiveis.length) %
+                fotosVisiveis.length;
+
+            mostrarFoto();
+
+        }
+
+        // PRÓXIMA FOTO
+
+        function proximaFoto() {
+
+            indiceAtual =
+                (indiceAtual + 1) % fotosVisiveis.length;
+
+            mostrarFoto();
+
+        }
+
+        anterior.addEventListener("click", fotoAnterior);
+
+        proxima.addEventListener("click", proximaFoto);
+
+        // FECHAR AO CLICAR FORA DA FOTO
+
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+                fecharGaleria();
+            }
+
+        });
+
+        // NAVEGAÇÃO PELO TECLADO
+
+        document.addEventListener("keydown", event => {
+
+            if (lightbox.hidden) return;
+
+            if (event.key === "Escape") {
+                fecharGaleria();
+            }
+
+            if (event.key === "ArrowLeft") {
+                fotoAnterior();
+            }
+
+            if (event.key === "ArrowRight") {
+                proximaFoto();
+            }
+
+            if (event.key === "Tab") {
+
+                const controles = [fechar, anterior, proxima];
+
+                const atual = controles.indexOf(
+                    document.activeElement
+                );
+
+                event.preventDefault();
+
+                const passo = event.shiftKey ? -1 : 1;
+
+                controles[
+                    (atual + passo + controles.length) %
+                    controles.length
+                ].focus();
+
+            }
+
+        });
+
+    })();
+
+</script>
+
+{% endblock %}

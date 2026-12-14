@@ -1,160 +1,638 @@
-{# blog\templates\about_site.html #}
+
 {% extends '_base.html' %}
 {% load static %}
-{% load blog_tags %}
+
 {% block content %}
-<section>
 
-    <img src="{% static 'img/favicon.png' %}" alt="site_name" class="float-start me-4 mb-4 rounded"
-        style="width: 200px;">
+<style>
 
-    <h4 class="mb-4 text-center">Tecnologia, conhecimento e inovação em um só lugar!</h4>
+    .sobre-tnt {
+        font-family: Arial, sans-serif;
+        background: #f8f9fc;
+        color: #17243b;
+    }
 
-    <p>Esse é um blog sobre tecnologia da informação com foco no desenvolvimento, bancos de dados, segurança da
-        informação e inteligência artificial.</p>
+    .sobre-tnt * {
+        box-sizing: border-box;
+    }
 
-    <p>Bem-vindo ao nosso espaço dedicado ao universo da Tecnologia da Informação, um ambiente desenvolvido com o
-        propósito de reunir conhecimentos, compartilhar experiências, apresentar conceitos e explorar as inúmeras
-        possibilidades proporcionadas pela evolução constante da tecnologia. Em um cenário no qual a transformação
-        digital influencia praticamente todos os aspectos da sociedade, compreender as ferramentas, os métodos e as
-        tendências tecnológicas tornou-se cada vez mais importante. Nosso objetivo é proporcionar um ambiente
-        informativo, dinâmico e acessível, dedicado à disseminação de conteúdos relevantes para estudantes,
-        profissionais, entusiastas e todos aqueles que desejam ampliar seus conhecimentos no fascinante mundo da
-        informática.</p>
+    /* BANNER PRINCIPAL */
 
-    <p>Aqui, a tecnologia é abordada de maneira abrangente, mas com especial atenção às áreas que sustentam grande parte
-        das soluções digitais contemporâneas. O desenvolvimento de software ocupa um lugar de destaque em nossas
-        publicações, contemplando linguagens de programação, frameworks, bibliotecas, metodologias, arquiteturas e boas
-        práticas utilizadas na construção de aplicações modernas. Exploramos desde os fundamentos da lógica de
-        programação e dos algoritmos até conceitos mais elaborados relacionados ao desenvolvimento web, aplicações
-        desktop, serviços, APIs e integração entre diferentes plataformas. Acreditamos que compreender como os sistemas
-        são concebidos, estruturados e implementados é um passo fundamental para acompanhar as transformações do mercado
-        tecnológico e desenvolver soluções cada vez mais eficientes, funcionais e inovadoras.</p>
+    .sobre-tnt .banner-sobre {
+        background:
+            linear-gradient(rgba(23,36,59,0.80), rgba(23,36,59,0.85)),
+            url("{% static 'img/banner.jpg' %}") center/cover;
 
-    <p>Outro tema de grande relevância em nosso conteúdo é o universo dos bancos de dados, elemento indispensável para
-        praticamente qualquer sistema informatizado que necessite armazenar, organizar, consultar e manipular
-        informações. Abordamos conceitos relacionados à modelagem de dados, estruturas relacionais e não relacionais,
-        linguagem SQL, normalização, relacionamentos, integridade referencial, consultas, índices, procedimentos e
-        estratégias de otimização. Também exploramos diferentes sistemas gerenciadores de bancos de dados, suas
-        características, vantagens, limitações e possibilidades de utilização em projetos de diferentes dimensões.
-        Afinal, em uma sociedade cada vez mais orientada por dados, compreender como as informações são armazenadas,
-        protegidas e disponibilizadas representa uma competência essencial para desenvolvedores, administradores de
-        sistemas e profissionais de tecnologia.</p>
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 50px 20px;
+    }
 
-    <p>A segurança da informação também constitui um dos pilares fundamentais de nossas publicações. Em um mundo cada
-        vez mais conectado, no qual informações pessoais, corporativas e institucionais circulam continuamente por redes
-        e sistemas digitais, a proteção dos dados tornou-se uma preocupação indispensável. Por esse motivo, dedicamos
-        espaço à discussão de temas como criptografia, autenticação, autorização, controle de acesso, gerenciamento de
-        senhas, vulnerabilidades, ameaças digitais, engenharia social, ataques cibernéticos e mecanismos de proteção.
-        Nosso propósito é contribuir para a disseminação de uma cultura de segurança, incentivando práticas responsáveis
-        e apresentando conhecimentos que permitam compreender os riscos existentes no ambiente digital, bem como os
-        recursos e as estratégias disponíveis para minimizar possíveis incidentes e preservar a confidencialidade, a
-        integridade e a disponibilidade das informações.</p>
+    .sobre-tnt .banner-sobre h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        color: white;
+        margin-bottom: 20px;
+    }
 
-    <p>A inteligência artificial representa outra importante área de interesse, especialmente diante da velocidade com
-        que suas aplicações vêm transformando processos, ferramentas e modelos de negócio. Acompanhamos conceitos,
-        tecnologias, ferramentas e aplicações relacionadas ao aprendizado de máquina (Machine Learning), aprendizado
-        profundo (Deep Learning), processamento de linguagem natural, modelos generativos e automação inteligente.
-        Também buscamos explorar as possibilidades oferecidas por assistentes virtuais, modelos de linguagem, sistemas
-        de recomendação, análise preditiva e outras soluções baseadas em inteligência artificial. Mais do que apresentar
-        novidades, nosso interesse está em compreender os fundamentos dessas tecnologias, identificar suas aplicações
-        práticas, discutir seus benefícios e limitações e refletir sobre os impactos que podem provocar na sociedade, na
-        educação e no mercado de trabalho.</p>
+    .sobre-tnt .banner-sobre p {
+        font-size: 20px;
+        max-width: 750px;
+        line-height: 1.6;
+    }
 
-    <p>Além dessas áreas centrais, nosso espaço também contempla assuntos complementares que ajudam a construir uma
-        visão mais ampla do ecossistema tecnológico. Sistemas operacionais, infraestrutura, redes de computadores,
-        computação em nuvem, ferramentas de produtividade, ambientes de desenvolvimento, controle de versão, automação
-        de tarefas e novas tecnologias fazem parte desse universo de possibilidades. Entendemos que as diferentes áreas
-        da Tecnologia da Informação não funcionam de maneira isolada, mas estabelecem relações constantes, formando um
-        conjunto integrado de conhecimentos, ferramentas e práticas. Por isso, procuramos apresentar conteúdos que
-        permitam compreender não apenas as tecnologias individualmente, mas também como elas se relacionam e contribuem
-        para a construção de soluções digitais completas.</p>
+    /* APRESENTAÇÃO DA EMPRESA */
 
-    <p>Nosso compromisso é valorizar o conhecimento como um processo contínuo, construído por meio da pesquisa, da
-        experimentação, da análise crítica e do compartilhamento de experiências. A tecnologia está em permanente
-        transformação, e acompanhar suas mudanças exige curiosidade, disposição para aprender e capacidade de adaptação.
-        Nesse contexto, buscamos oferecer informações que possam servir como ponto de partida para novos estudos, apoio
-        para atividades acadêmicas, referência para projetos profissionais ou simplesmente uma oportunidade de conhecer
-        melhor ferramentas e conceitos que fazem parte do cotidiano digital. Cada conteúdo representa uma oportunidade
-        de explorar novas ideias, esclarecer dúvidas, aprofundar conhecimentos e estimular o interesse pela inovação.
-    </p>
+    .sobre-tnt .apresentacao {
+        max-width: 1250px;
+        margin: auto;
+        padding: 80px 25px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 50px;
+    }
 
-    <p>Acreditamos que compartilhar conhecimento é uma das maneiras mais eficientes de contribuir para o desenvolvimento
-        tecnológico. Por isso, este site pretende ser mais do que um simples repositório de artigos e informações:
-        queremos construir um ambiente de aprendizado, reflexão e troca de experiências, no qual diferentes assuntos
-        possam ser explorados de maneira organizada e contextualizada. Seja você alguém que está dando os primeiros
-        passos na programação, um estudante interessado em bancos de dados, um profissional preocupado com segurança
-        digital ou um entusiasta curioso sobre as possibilidades da inteligência artificial, encontrará aqui conteúdos
-        destinados a estimular sua jornada de aprendizado.</p>
+    .sobre-tnt .foto-empresa img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
 
-    <p>Tecnologia não é apenas sobre máquinas, códigos e sistemas: é sobre ideias, conhecimento e possibilidades. Nosso
-        propósito é acompanhar essa evolução, investigar suas tendências e compartilhar informações que ajudem a
-        transformar curiosidade em conhecimento e conhecimento em soluções. Afinal, aprender sobre tecnologia é também
-        compreender o presente, preparar-se para o futuro e participar ativamente da construção de um mundo cada vez
-        mais conectado, inteligente e digital.</p>
+    .sobre-tnt .destaque {
+        color: #218c53;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
 
+    .sobre-tnt h2 {
+        font-size: 34px;
+        margin: 15px 0 25px;
+        color: #17243b;
+    }
 
-</section>
-{% endblock %}
+    .sobre-tnt .texto-empresa p {
+        font-size: 17px;
+        color: #555;
+        line-height: 1.9;
+        margin-bottom: 20px;
+    }
 
-{% block aside %}
+    /* BOTÕES */
 
-<aside>
+    .sobre-tnt .botao-sobre {
+        display: inline-block;
+        background: #218c53;
+        color: white;
+        padding: 15px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
 
-    <h5><i class="bi bi-plus-lg"></i> Sobre</h5>
-    <div class="list-group mt-3">
-        <a href="{% url 'about_site' %}" class="list-group-item list-group-item-action">Sobre o Site</a>
-        <a href="{% url 'about_owner' %}" class="list-group-item list-group-item-action">Sobre o Autor</a>
-        <a href="{% url 'privacy' %}" class="list-group-item list-group-item-action">Políticas de Privacidade</a>
-    </div>
+    .sobre-tnt .botao-sobre:hover {
+        background: #176b3e;
+        color: white;
+        transform: translateY(-3px);
+    }
 
-    &nbsp;
-    <h5><i class="bi bi-plus-lg"></i> Visitados</h5>
-    {% most_viewed_posts as viewed %}
-    <div class="list-group mt-3">
-        {% for p in viewed %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
-            <small>{{ p.title }}</small>
+    /* MISSÃO, VISÃO E VALORES */
+
+    .sobre-tnt .institucional {
+        background: #eaf0f6;
+        padding: 70px 25px;
+        text-align: center;
+    }
+
+    .sobre-tnt .institucional-grid {
+        max-width: 1200px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .sobre-tnt .institucional-card {
+        background: white;
+        padding: 40px 25px;
+        border-radius: 15px;
+        border-top: 4px solid #218c53;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .sobre-tnt .institucional-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .sobre-tnt .icone {
+        font-size: 42px;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .sobre-tnt .institucional-card h3 {
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+
+    .sobre-tnt .institucional-card p {
+        color: #666;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+
+    /* NOSSOS SERVIÇOS */
+
+    .sobre-tnt .solucoes {
+        max-width: 1250px;
+        margin: auto;
+        padding: 70px 25px;
+        text-align: center;
+    }
+
+    .sobre-tnt .subtitulo {
+        color: #666;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    .sobre-tnt .solucoes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .sobre-tnt .solucao-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .sobre-tnt .solucao-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .sobre-tnt .solucao-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .sobre-tnt .solucao-card h3 {
+        font-size: 21px;
+        margin: 20px 15px 10px;
+    }
+
+    .sobre-tnt .solucao-card p {
+        color: #666;
+        line-height: 1.6;
+        padding: 0 20px 25px;
+    }
+
+    /* DIFERENCIAIS */
+
+    .sobre-tnt .diferenciais {
+        background: #17243b;
+        color: white;
+        text-align: center;
+        padding: 70px 25px;
+    }
+
+    .sobre-tnt .diferenciais h2 {
+        color: white;
+    }
+
+    .sobre-tnt .diferenciais-grid {
+        max-width: 1200px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .sobre-tnt .diferencial {
+        padding: 30px 20px;
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+    }
+
+    .sobre-tnt .diferencial h3 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 21px;
+    }
+
+    .sobre-tnt .diferencial p {
+        color: #dce3ed;
+        line-height: 1.7;
+    }
+
+    /* CONTATO FINAL */
+
+    .sobre-tnt .convite {
+        padding: 80px 25px;
+        text-align: center;
+        background: #eaf0f6;
+    }
+
+    .sobre-tnt .convite p {
+        max-width: 750px;
+        margin: 20px auto 30px;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .sobre-tnt .instagram {
+        display: block;
+        margin-top: 25px;
+        color: #17243b;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 900px) {
+
+        .sobre-tnt .apresentacao {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .sobre-tnt .institucional-grid,
+        .sobre-tnt .solucoes-grid,
+        .sobre-tnt .diferenciais-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .sobre-tnt .institucional-grid,
+        .sobre-tnt .solucoes-grid,
+        .sobre-tnt .diferenciais-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sobre-tnt .foto-empresa img {
+            height: 280px;
+        }
+
+        .sobre-tnt h2 {
+            font-size: 28px;
+        }
+
+        .sobre-tnt .banner-sobre p {
+            font-size: 17px;
+        }
+
+        .sobre-tnt .apresentacao {
+            padding: 45px 20px;
+        }
+    }
+
+</style>
+
+<div class="sobre-tnt">
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="banner-sobre">
+
+        <h1>Sobre Nós</h1>
+
+        <p>
+            Mais do que oferecer serviços, ajudamos a transformar
+            momentos especiais em lembranças inesquecíveis.
+        </p>
+
+    </section>
+
+    <!-- QUEM SOMOS -->
+
+    <section class="apresentacao">
+
+        <div class="foto-empresa">
+
+            <img src="{% static 'img/empresa.jpg' %}"
+                 alt="Serviços da TNT Festas e Eventos">
+
+        </div>
+
+        <div class="texto-empresa">
+
+            <span class="destaque">Quem somos</span>
+
+            <h2>Conheça a TNT Festas e Eventos</h2>
+
+            <p>
+                A TNT Festas e Eventos é uma empresa dedicada
+                a oferecer soluções completas para festas,
+                aniversários, confraternizações e eventos especiais.
+            </p>
+
+            <p>
+                Trabalhamos com uma grande variedade de serviços,
+                proporcionando praticidade, qualidade e comodidade
+                para que nossos clientes possam aproveitar cada
+                momento de sua comemoração.
+            </p>
+
+            <p>
+                Oferecemos buffet completo, estações gastronômicas,
+                trenzinho de lanches, brinquedos, open bar,
+                pipoca, algodão doce, locação de toalhas de mesa
+                e equipe para eventos.
+            </p>
+
+            <p>
+                Nosso compromisso é atender cada cliente com
+                dedicação, responsabilidade e atenção aos detalhes,
+                respeitando as necessidades de cada evento.
+            </p>
+
+            <a href="/contato/" class="botao-sobre">
+                Fale com nossa equipe
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MISSÃO, VISÃO E VALORES -->
+
+    <section class="institucional">
+
+        <span class="destaque">Nossa essência</span>
+
+        <h2>O que nos move</h2>
+
+        <div class="institucional-grid">
+
+            <article class="institucional-card">
+
+                <span class="icone">🎯</span>
+
+                <h3>Nossa missão</h3>
+
+                <p>
+                    Proporcionar experiências especiais por meio
+                    de serviços de qualidade, oferecendo soluções
+                    práticas e personalizadas para cada evento.
+                </p>
+
+            </article>
+
+            <article class="institucional-card">
+
+                <span class="icone">👁️</span>
+
+                <h3>Nossa visão</h3>
+
+                <p>
+                    Ser reconhecida pela excelência no atendimento,
+                    pela variedade de serviços e pela dedicação
+                    na realização de festas e eventos.
+                </p>
+
+            </article>
+
+            <article class="institucional-card">
+
+                <span class="icone">🤝</span>
+
+                <h3>Nossos valores</h3>
+
+                <p>
+                    Respeito, responsabilidade, transparência,
+                    qualidade, comprometimento e dedicação
+                    à satisfação de nossos clientes.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- NOSSOS SERVIÇOS -->
+
+    <section class="solucoes">
+
+        <span class="destaque">Soluções completas</span>
+
+        <h2>Tudo para sua festa em um só lugar</h2>
+
+        <p class="subtitulo">
+            Conheça algumas das soluções que oferecemos
+            para tornar seu evento ainda mais especial.
+        </p>
+
+        <div class="solucoes-grid">
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/buffet.jpg' %}"
+                     alt="Buffet completo"
+                     loading="lazy">
+
+                <h3>Buffet completo</h3>
+
+                <p>
+                    Cardápios variados e equipe para atender
+                    seus convidados com dedicação.
+                </p>
+
+            </article>
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/lanches.jpg' %}"
+                     alt="Estações gastronômicas"
+                     loading="lazy">
+
+                <h3>Estações gastronômicas</h3>
+
+                <p>
+                    Trenzinho de lanches, panquecas, cascata
+                    de chocolate, monte seu hot dog e muito mais.
+                </p>
+
+            </article>
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/brinquedos.jpg' %}"
+                     alt="Brinquedos para festas"
+                     loading="lazy">
+
+                <h3>Brinquedos e diversão</h3>
+
+                <p>
+                    Entretenimento para tornar a comemoração
+                    ainda mais divertida.
+                </p>
+
+            </article>
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/pipoca.jpg' %}"
+                     alt="Pipoca e algodão doce"
+                     loading="lazy">
+
+                <h3>Pipoca e algodão doce</h3>
+
+                <p>
+                    Preparados na hora para proporcionar
+                    momentos deliciosos aos convidados.
+                </p>
+
+            </article>
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/locacoes.jpg' %}"
+                     alt="Locação de toalhas de mesa"
+                     loading="lazy">
+
+                <h3>Locações para eventos</h3>
+
+                <p>
+                    Toalhas de cetim para mesas de convidados,
+                    disponíveis em diversas cores,
+                    entregues lavadas e passadas.
+                </p>
+
+            </article>
+
+            <article class="solucao-card">
+
+                <img src="{% static 'img/openbar.jpg' %}"
+                     alt="Open bar para eventos"
+                     loading="lazy">
+
+                <h3>Open bar</h3>
+
+                <p>
+                    Bebidas e drinks para complementar
+                    sua comemoração.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- DIFERENCIAIS -->
+
+    <section class="diferenciais">
+
+        <h2>Por que escolher a TNT Festas e Eventos?</h2>
+
+        <div class="diferenciais-grid">
+
+            <article class="diferencial">
+
+                <span class="icone">⭐</span>
+
+                <h3>Qualidade</h3>
+
+                <p>
+                    Cuidado e dedicação em cada detalhe.
+                </p>
+
+            </article>
+
+            <article class="diferencial">
+
+                <span class="icone">🤝</span>
+
+                <h3>Atendimento personalizado</h3>
+
+                <p>
+                    Soluções de acordo com as necessidades
+                    de cada cliente.
+                </p>
+
+            </article>
+
+            <article class="diferencial">
+
+                <span class="icone">🎉</span>
+
+                <h3>Variedade de serviços</h3>
+
+                <p>
+                    Diversas opções para sua festa
+                    em uma única empresa.
+                </p>
+
+            </article>
+
+            <article class="diferencial">
+
+                <span class="icone">💳</span>
+
+                <h3>Facilidade de pagamento</h3>
+
+                <p>
+                    Aceitamos cartão.
+                    Consulte nossas condições.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CONVITE FINAL -->
+
+    <section class="convite">
+
+        <span class="destaque">Vamos celebrar?</span>
+
+        <h2>Você sonha, nós ajudamos a realizar!</h2>
+
+        <p>
+            Seja uma pequena comemoração ou um grande evento,
+            conte com a TNT Festas e Eventos para tornar
+            sua celebração ainda mais especial.
+        </p>
+
+        <a href="/contato/" class="botao-sobre">
+            Solicite seu orçamento
         </a>
-        {% endfor %}
-    </div>
 
-    &nbsp;
-    <h5><i class="bi bi-plus-lg"></i> Comentados</h5>
-    {% most_commented_posts as popular %}
-    <div class="list-group mt-3">
-        {% for p in popular %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
-            <small>{{ p.title }}</small>
+        <a href="https://www.instagram.com/tntfestaseeventos/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="instagram">
+
+            Siga-nos: @tntfestaseeventos
+
         </a>
-        {% empty %}
-        <span class=" text-center list-group-item list-group-item-action d-flex align-items-center gap-2"><em>Nenhum
-                Post
-                com comentários ainda!</em></span>
-        {% endfor %}
-    </div>
 
-    &nbsp;
-    <h5>Veja Também</h5>
-    {% minus_viewed_posts as inpopular %}
-    <div class="list-group mt-3">
-        {% for p in inpopular %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
-            <small>{{ p.title }}</small>
-        </a>
-        {% empty %}
-        <span class=" text-center list-group-item list-group-item-action d-flex align-items-center gap-2"><em>Nenhum
-                Post
-                com comentários ainda!</em></span>
-        {% endfor %}
-    </div>
+    </section>
 
-</aside>
+</div>
 
 {% endblock %}

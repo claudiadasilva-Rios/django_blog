@@ -1,76 +1,529 @@
-{# blog\templates\contacts.html #}
+
 {% extends '_base.html' %}
-{% load blog_tags %}
+{% load static %}
+
 {% block content %}
-<section>
-    {# <h2>Faça Contato</h2> #}
-    <div class="container-form">
-        <p>Preencha os campos abaixo para entrar em contato com a equipe do Blog.</p>
-        <p class="fs-6 text-danger text-center"><em>Todos os campos obrigatórios.</em></p>
-        <form method="post" class="was-validated">
-            {% csrf_token %}
-            <div class="my-3">
-                <label for="{{ form.name.id_for_label }}" class="form-label">Nome:</label>
-                {{ form.name }}
-                {% for error in form.name.errors %}
-                <div class="text-danger">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="my-3">
-                <label for="{{ form.email.id_for_label }}" class="form-label">E-mail:</label>
-                {{ form.email }}
-                {% for error in form.email.errors %}
-                <div class="text-danger">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="my-3">
-                <label for="{{ form.subject.id_for_label }}" class="form-label">Assunto:</label>
-                {{ form.subject }}
-                {% for error in form.subject.errors %}
-                <div class="text-danger">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="my-3">
-                <label for="{{ form.message.id_for_label }}" class="form-label">Mensagem:</label>
-                {{ form.message }}
-                {% for error in form.message.errors %}
-                <div class="text-danger">{{ error }}</div>{% endfor %}
-            </div>
-            <div class="my-3">
-                <button type="submit" class="btn btn-primary">Enviar</button>
-            </div>
-        </form>
-    </div>
-</section>
-{% endblock %}
 
-{# Esse trecho será substituído no template base! #}
-{% block aside %}
-<aside>
-    <h5><i class="bi bi-plus-lg"></i> Contatos</h5>
-    <div class="list-group mt-3">
-        <a href="#facebook" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <i class="bi bi-facebook"></i> <span>Facebook</span>
-        </a>
-        <a href="#Instagram" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <i class="bi bi-instagram"></i> <span>Instagram</span>
-        </a>
-        <a href="#youtube" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <i class="bi bi-youtube"></i> <span>Youtube</span>
-        </a>
-        <a href="#github" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <i class="bi bi-github"></i> <span>GitHub.com</span>
-        </a>
+<style>
+    .pagina-contato {
+        font-family: Arial, sans-serif;
+        background: #f8f9fc;
+        color: #17243b;
+    }
+
+    .pagina-contato * {
+        box-sizing: border-box;
+    }
+
+    /* CABEÇALHO */
+
+    .contato-banner {
+        background: linear-gradient(135deg, #17243b, #304b70);
+        color: white;
+        text-align: center;
+        padding: 65px 20px;
+    }
+
+    .contato-banner h1 {
+        font-size: 42px;
+        color: white;
+        margin-bottom: 15px;
+    }
+
+    .contato-banner p {
+        font-size: 18px;
+        color: #e5eaf2;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .contato-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 60px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .contato-info,
+    .contato-formulario {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+
+    .pagina-contato h2 {
+        font-size: 27px;
+        margin-bottom: 25px;
+        color: #17243b;
+    }
+
+    .contato-item {
+        border-bottom: 1px solid #e5e5e5;
+        padding: 20px 0;
+    }
+
+    .contato-item h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .contato-item p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .contato-item a {
+        color: #218c53;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .contato-item a:hover {
+        text-decoration: underline;
+    }
+
+    /* FORMULÁRIO */
+
+    .campo {
+        margin-bottom: 20px;
+    }
+
+    .campo label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #17243b;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d5dbe3;
+        border-radius: 8px;
+        background: #fafbfc;
+        font-family: inherit;
+        font-size: 15px;
+        color: #333;
+        outline: none;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+        border-color: #218c53;
+        box-shadow: 0 0 0 3px #218c5315;
+    }
+
+    .campo textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .campos-duplos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* BOTÃO WHATSAPP */
+
+    .botao-whatsapp {
+        display: block;
+        width: 100%;
+        padding: 16px 20px;
+        background: #218c53;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .botao-whatsapp:hover {
+        background: #176b3e;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .aviso-formulario {
+        text-align: center;
+        font-size: 13px;
+        color: #777;
+        margin-top: 15px;
+        line-height: 1.5;
+    }
+
+    /* RODAPÉ DA PÁGINA */
+
+    .contato-final {
+        background: #eaf0f6;
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+    .contato-final h2 {
+        margin-bottom: 15px;
+    }
+
+    .contato-final p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 768px) {
+
+        .contato-container {
+            grid-template-columns: 1fr;
+            padding: 30px 15px;
+        }
+
+        .contato-banner h1 {
+            font-size: 32px;
+        }
+
+        .contato-info,
+        .contato-formulario {
+            padding: 25px;
+        }
+
+        .campos-duplos {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+
+</style>
+
+<div class="pagina-contato">
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="contato-banner">
+
+        <h1>Entre em contato</h1>
+
+        <p>
+            Sua próxima festa começa aqui!
+            Solicite seu orçamento personalizado.
+        </p>
+
+    </section>
+
+    <div class="contato-container">
+
+        <!-- INFORMAÇÕES DE CONTATO -->
+
+        <section class="contato-info">
+
+            <h2>Fale conosco</h2>
+
+            <p>
+                Estamos à disposição para esclarecer suas dúvidas
+                e ajudar na organização do seu evento.
+            </p>
+
+            <div class="contato-item">
+
+                <h3>📱 WhatsApp</h3>
+
+                <p>
+                    Atendimento e solicitação de orçamentos.
+                </p>
+
+                <a id="link-whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Clique para conversar
+
+                </a>
+
+            </div>
+
+            <div class="contato-item">
+
+                <h3>📷 Instagram</h3>
+
+                <a href="https://www.instagram.com/tntfestaseeventos/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    @tntfestaseeventos
+
+                </a>
+
+            </div>
+
+            <div class="contato-item">
+
+                <h3>🌐 Facebook</h3>
+
+                <p>TNT Festas e Eventos</p>
+
+            </div>
+
+            <div class="contato-item">
+
+                <h3>📍 Região de atendimento</h3>
+
+                <p>
+                    Consulte a disponibilidade de atendimento
+                    para sua região.
+                </p>
+
+            </div>
+
+            <div class="contato-item">
+
+                <h3>💳 Formas de pagamento</h3>
+
+                <p>
+                    Aceitamos cartão.
+                    Consulte nossas condições de pagamento.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FORMULÁRIO DE ORÇAMENTO -->
+
+        <section class="contato-formulario">
+
+            <h2>Solicite seu orçamento</h2>
+
+            <form id="form-orcamento">
+
+                <div class="campo">
+
+                    <label for="nome">Nome completo *</label>
+
+                    <input type="text"
+                           id="nome"
+                           placeholder="Digite seu nome"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="telefone">Seu WhatsApp *</label>
+
+                    <input type="tel"
+                           id="telefone"
+                           placeholder="(00) 00000-0000"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="tipo-evento">Tipo de evento *</label>
+
+                    <select id="tipo-evento" required>
+
+                        <option value="">Selecione uma opção</option>
+                        <option>Aniversário infantil</option>
+                        <option>Aniversário adulto</option>
+                        <option>Casamento</option>
+                        <option>Confraternização</option>
+                        <option>Evento empresarial</option>
+                        <option>Chá de bebê</option>
+                        <option>Outros</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campos-duplos">
+
+                    <div class="campo">
+
+                        <label for="data">Data do evento *</label>
+
+                        <input type="date"
+                               id="data"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="convidados">Nº de convidados *</label>
+
+                        <input type="number"
+                               id="convidados"
+                               min="1"
+                               placeholder="Ex.: 100"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="local">Local do evento *</label>
+
+                    <input type="text"
+                           id="local"
+                           placeholder="Cidade e bairro"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="servico">Serviço desejado *</label>
+
+                    <select id="servico" required>
+
+                        <option value="">Selecione um serviço</option>
+                        <option>Buffet completo</option>
+                        <option>Trenzinho de lanches</option>
+                        <option>Estações de lanches</option>
+                        <option>Pipoca e algodão doce</option>
+                        <option>Locação de brinquedos</option>
+                        <option>Locação de toalhas de mesa</option>
+                        <option>Open bar</option>
+                        <option>Estação de panquecas</option>
+                        <option>Cascata de chocolate</option>
+                        <option>Monte seu hot dog</option>
+                        <option>Equipe para eventos</option>
+                        <option>Mais de um serviço</option>
+                        <option>Outros serviços</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="mensagem">Informações adicionais</label>
+
+                    <textarea id="mensagem"
+                              placeholder="Conte um pouco mais sobre seu evento..."></textarea>
+
+                </div>
+
+                <button type="submit" class="botao-whatsapp">
+
+                    Enviar orçamento pelo WhatsApp
+
+                </button>
+
+                <p class="aviso-formulario">
+
+                    Você será direcionado ao WhatsApp
+                    com todas as informações preenchidas.
+                    Basta confirmar o envio da mensagem.
+
+                </p>
+
+            </form>
+
+        </section>
+
     </div>
 
-    &nbsp;
-    <h5><i class="bi bi-plus-lg"></i> Visitados</h5>
-    {% most_viewed_posts as viewed %}
-    <div class="list-group mt-3">
-        {% for p in viewed %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
-            <small>{{ p.title }}</small>
-        </a>
-        {% endfor %}
-    </div>
-</aside>
+    <section class="contato-final">
+
+        <h2>Seu evento merece ser especial!</h2>
+
+        <p>
+            Conte com a TNT Festas e Eventos para transformar
+            sua comemoração em momentos inesquecíveis.
+        </p>
+
+    </section>
+
+</div>
+
+<script>
+
+    // COLOQUE O NÚMERO DO WHATSAPP DA EMPRESA AQUI
+
+    const numeroEmpresa = "55DDDNUMERO";
+
+    const numeroValido = /^55\d{10,11}$/.test(numeroEmpresa);
+
+    const linkWhatsapp = document.getElementById("link-whatsapp");
+
+    if (numeroValido) {
+        linkWhatsapp.href = "https://wa.me/" + numeroEmpresa;
+    } else {
+        linkWhatsapp.textContent = "WhatsApp em configuração";
+    }
+
+    // IMPEDE A SELEÇÃO DE DATAS PASSADAS
+
+    const hoje = new Date();
+
+    const dataMinima =
+        hoje.getFullYear() + "-" +
+        String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
+        String(hoje.getDate()).padStart(2, "0");
+
+    document.getElementById("data").min = dataMinima;
+
+    // ENVIA O FORMULÁRIO PARA O WHATSAPP
+
+    document.getElementById("form-orcamento")
+        .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!numeroValido) {
+            alert("O WhatsApp da empresa ainda não foi configurado.");
+            return;
+        }
+
+        const nome = document.getElementById("nome").value;
+        const telefone = document.getElementById("telefone").value;
+        const evento = document.getElementById("tipo-evento").value;
+        const data = document.getElementById("data").value;
+        const convidados = document.getElementById("convidados").value;
+        const local = document.getElementById("local").value;
+        const servico = document.getElementById("servico").value;
+        const mensagem = document.getElementById("mensagem").value;
+
+        const dataFormatada = data.split("-").reverse().join("/");
+
+        const texto =
+            "*SOLICITAÇÃO DE ORÇAMENTO*\n" +
+            "*TNT Festas e Eventos*\n\n" +
+            "Olá! Gostaria de solicitar um orçamento.\n\n" +
+            "*Nome:* " + nome + "\n" +
+            "*WhatsApp:* " + telefone + "\n" +
+            "*Tipo de evento:* " + evento + "\n" +
+            "*Data:* " + dataFormatada + "\n" +
+            "*Quantidade de convidados:* " + convidados + "\n" +
+            "*Local:* " + local + "\n" +
+            "*Serviço desejado:* " + servico + "\n" +
+            "*Informações adicionais:* " +
+            (mensagem || "Nenhuma") + "\n\n" +
+            "Aguardo o retorno. Obrigado(a)!";
+
+        const link =
+            "https://wa.me/" + numeroEmpresa +
+            "?text=" + encodeURIComponent(texto);
+
+        window.open(link, "_blank", "noopener,noreferrer");
+
+    });
+
+</script>
+
 {% endblock %}

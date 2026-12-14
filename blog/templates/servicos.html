@@ -1,0 +1,826 @@
+
+{% extends '_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    .pagina-servicos {
+        font-family: Arial, sans-serif;
+        background: #f8f9fc;
+        color: #17243b;
+    }
+
+    .pagina-servicos * {
+        box-sizing: border-box;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .pagina-servicos .banner-servicos {
+        background:
+            linear-gradient(rgba(23,36,59,0.80), rgba(23,36,59,0.85)),
+            url("{% static 'img/banner.jpg' %}") center/cover;
+
+        padding: 90px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .pagina-servicos .banner-servicos h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .pagina-servicos .banner-servicos p {
+        font-size: 19px;
+        line-height: 1.7;
+        max-width: 750px;
+        margin: auto;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .pagina-servicos .catalogo {
+        max-width: 1300px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .pagina-servicos .titulo-secao {
+        text-align: center;
+        font-size: 34px;
+        color: #17243b;
+        margin-bottom: 15px;
+    }
+
+    .pagina-servicos .subtitulo {
+        text-align: center;
+        color: #666;
+        font-size: 17px;
+        margin-bottom: 35px;
+        line-height: 1.6;
+    }
+
+    /* FILTROS DE CATEGORIAS */
+
+    .pagina-servicos .filtros {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .pagina-servicos .filtro {
+        padding: 12px 22px;
+        border: 1px solid #17243b;
+        border-radius: 25px;
+        background: white;
+        color: #17243b;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .pagina-servicos .filtro:hover,
+    .pagina-servicos .filtro.ativo {
+        background: #17243b;
+        color: white;
+    }
+
+    /* CARDS DE SERVIÇOS */
+
+    .pagina-servicos .servicos-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .pagina-servicos .servico-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s;
+    }
+
+    .pagina-servicos .servico-card[hidden] {
+        display: none;
+    }
+
+    .pagina-servicos .servico-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .pagina-servicos .servico-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .pagina-servicos .servico-conteudo {
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .pagina-servicos .categoria {
+        color: #218c53;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .pagina-servicos .servico-card h3 {
+        font-size: 24px;
+        color: #17243b;
+        margin: 12px 0;
+    }
+
+    .pagina-servicos .servico-card p {
+        color: #666;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    /* BOTÕES */
+
+    .pagina-servicos .botao-orcamento {
+        display: inline-block;
+        background: #218c53;
+        color: white;
+        padding: 14px 22px;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        margin-top: auto;
+    }
+
+    .pagina-servicos .botao-orcamento:hover {
+        background: #176b3e;
+        color: white;
+    }
+
+    /* PACOTES PROMOCIONAIS */
+
+    .pagina-servicos .promocoes {
+        background: #eaf0f6;
+        padding: 70px 25px;
+    }
+
+    .pagina-servicos .promocoes-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .pagina-servicos .pacote {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        border-top: 5px solid #218c53;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pagina-servicos .pacote h3 {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .pagina-servicos .linha-preco {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 0;
+        border-bottom: 1px solid #e5e5e5;
+        font-size: 16px;
+    }
+
+    .pagina-servicos .linha-preco strong {
+        color: #218c53;
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .pagina-servicos .observacao {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+        margin: 20px 0;
+    }
+
+    /* CONTATO FINAL */
+
+    .pagina-servicos .contato-final {
+        background: #17243b;
+        color: white;
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .pagina-servicos .contato-final h2 {
+        color: white;
+        font-size: 34px;
+        margin-bottom: 20px;
+    }
+
+    .pagina-servicos .contato-final p {
+        max-width: 750px;
+        margin: 0 auto 30px;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 600px) {
+
+        .pagina-servicos .servicos-grid,
+        .pagina-servicos .promocoes-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pagina-servicos .catalogo {
+            padding: 40px 15px;
+        }
+
+        .pagina-servicos .titulo-secao {
+            font-size: 28px;
+        }
+
+        .pagina-servicos .filtro {
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+
+        .pagina-servicos .servico-card img {
+            height: 210px;
+        }
+
+        .pagina-servicos .contato-final h2 {
+            font-size: 28px;
+        }
+    }
+
+</style>
+
+<div class="pagina-servicos">
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="banner-servicos">
+
+        <h1>Nossos Serviços</h1>
+
+        <p>
+            Gastronomia, diversão, locações e soluções completas
+            para transformar sua festa em uma experiência inesquecível.
+        </p>
+
+    </section>
+
+    <!-- CATÁLOGO DE SERVIÇOS -->
+
+    <section class="catalogo">
+
+        <h2 class="titulo-secao">
+            Tudo para sua festa em um só lugar
+        </h2>
+
+        <p class="subtitulo">
+            Conheça nossos serviços e escolha as melhores
+            opções para seu evento.
+        </p>
+
+        <!-- FILTROS -->
+
+        <div class="filtros">
+
+            <button type="button" class="filtro ativo"
+                    data-filtro="todos" aria-pressed="true">
+                Todos
+            </button>
+
+            <button type="button" class="filtro"
+                    data-filtro="buffet" aria-pressed="false">
+                Buffet
+            </button>
+
+            <button type="button" class="filtro"
+                    data-filtro="estacoes" aria-pressed="false">
+                Estações gastronômicas
+            </button>
+
+            <button type="button" class="filtro"
+                    data-filtro="diversao" aria-pressed="false">
+                Diversão
+            </button>
+
+            <button type="button" class="filtro"
+                    data-filtro="locacoes" aria-pressed="false">
+                Locações
+            </button>
+
+            <button type="button" class="filtro"
+                    data-filtro="equipe" aria-pressed="false">
+                Equipe
+            </button>
+
+        </div>
+
+        <div class="servicos-grid">
+
+            <!-- BUFFET COMPLETO -->
+
+            <article class="servico-card" data-categoria="buffet">
+
+                <img src="{% static 'img/buffet.jpg' %}"
+                     alt="Buffet completo para eventos"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Gastronomia</span>
+
+                    <h3>Buffet completo</h3>
+
+                    <p>
+                        Cardápios variados para aniversários,
+                        confraternizações e eventos especiais,
+                        com equipe para atender seus convidados.
+                    </p>
+
+                    <a href="/contato/?servico=Buffet%20completo"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- TRENZINHO DE LANCHES -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/lanches.jpg' %}"
+                     alt="Trenzinho de lanches"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Estações gastronômicas</span>
+
+                    <h3>Trenzinho de lanches</h3>
+
+                    <p>
+                        Hamburguinhos, cachorro-quente, mini pizza,
+                        nuggets, batata frita, pastéis, churros,
+                        espetinhos e muito mais.
+                    </p>
+
+                    <a href="/contato/?servico=Trenzinho%20de%20lanches"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- PIPOCA E ALGODÃO DOCE -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/pipoca.jpg' %}"
+                     alt="Pipoca e algodão doce"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Estações gastronômicas</span>
+
+                    <h3>Pipoca e algodão doce</h3>
+
+                    <p>
+                        Algodão doce preparado na hora e pipoca
+                        de cinema para deixar sua festa ainda
+                        mais deliciosa.
+                    </p>
+
+                    <a href="/contato/?servico=Pipoca%20e%20algodão%20doce"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- PANQUECAS -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/panqueca.jpg' %}"
+                     alt="Estação de panquecas"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Estações gastronômicas</span>
+
+                    <h3>Estação de panquecas</h3>
+
+                    <p>
+                        Deliciosas panquecas para complementar
+                        o cardápio e surpreender seus convidados.
+                    </p>
+
+                    <a href="/contato/?servico=Estação%20de%20panquecas"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- CASCATA DE CHOCOLATE -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/chocolate.jpg' %}"
+                     alt="Cascata de chocolate"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Estações gastronômicas</span>
+
+                    <h3>Cascata de chocolate</h3>
+
+                    <p>
+                        Uma opção deliciosa e especial para
+                        adoçar a comemoração e encantar
+                        crianças e adultos.
+                    </p>
+
+                    <a href="/contato/?servico=Cascata%20de%20chocolate"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- MONTE SEU HOT DOG -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/hotdog.jpg' %}"
+                     alt="Estação monte seu hot dog"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Estações gastronômicas</span>
+
+                    <h3>Monte seu hot dog</h3>
+
+                    <p>
+                        Uma estação interativa para que seus
+                        convidados montem o próprio cachorro-quente
+                        com os acompanhamentos disponíveis.
+                    </p>
+
+                    <a href="/contato/?servico=Monte%20seu%20hot%20dog"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- OPEN BAR -->
+
+            <article class="servico-card" data-categoria="estacoes">
+
+                <img src="{% static 'img/openbar.jpg' %}"
+                     alt="Open bar para eventos"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Bebidas</span>
+
+                    <h3>Open bar</h3>
+
+                    <p>
+                        Bebidas e drinks especiais para
+                        complementar sua festa e proporcionar
+                        uma experiência diferenciada.
+                    </p>
+
+                    <a href="/contato/?servico=Open%20bar"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- BRINQUEDOS -->
+
+            <article class="servico-card" data-categoria="diversao">
+
+                <img src="{% static 'img/brinquedos.jpg' %}"
+                     alt="Locação de brinquedos"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Entretenimento</span>
+
+                    <h3>Locação de brinquedos</h3>
+
+                    <p>
+                        Diversão e entretenimento para tornar
+                        sua festa infantil ainda mais animada
+                        e especial.
+                    </p>
+
+                    <a href="/contato/?servico=Locação%20de%20brinquedos"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- TOALHAS DE MESA -->
+
+            <article class="servico-card" data-categoria="locacoes">
+
+                <img src="{% static 'img/locacoes.jpg' %}"
+                     alt="Locação de toalhas de cetim"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Locações</span>
+
+                    <h3>Toalhas de mesa</h3>
+
+                    <p>
+                        Toalhas de cetim de 1,5 m x 1,5 m,
+                        disponíveis em diversas cores.
+                        Entregues lavadas e passadas.
+                    </p>
+
+                    <a href="/contato/?servico=Locação%20de%20toalhas%20de%20mesa"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- EQUIPE COMPLETA -->
+
+            <article class="servico-card" data-categoria="equipe">
+
+                <img src="{% static 'img/equipe.jpg' %}"
+                     alt="Equipe para festas e eventos"
+                     loading="lazy">
+
+                <div class="servico-conteudo">
+
+                    <span class="categoria">Equipe profissional</span>
+
+                    <h3>Equipe para eventos</h3>
+
+                    <p>
+                        Conte com nossa equipe para auxiliar
+                        no atendimento aos convidados e na
+                        realização do seu evento.
+                    </p>
+
+                    <a href="/contato/?servico=Equipe%20para%20eventos"
+                       class="botao-orcamento">
+                        Solicitar orçamento
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- PACOTES E PROMOÇÕES -->
+
+    <section class="promocoes">
+
+        <h2 class="titulo-secao">
+            Pacotes e promoções
+        </h2>
+
+        <p class="subtitulo">
+            Confira nossas opções e consulte a disponibilidade.
+        </p>
+
+        <div class="promocoes-grid">
+
+            <!-- PROMOÇÃO TRENZINHO -->
+
+            <article class="pacote">
+
+                <h3>Trenzinho de lanches</h3>
+
+                <div class="linha-preco">
+                    <span>300 lanches</span>
+                    <strong>R$ 490,00</strong>
+                </div>
+
+                <div class="linha-preco">
+                    <span>400 lanches</span>
+                    <strong>R$ 590,00</strong>
+                </div>
+
+                <div class="linha-preco">
+                    <span>500 lanches</span>
+                    <strong>R$ 690,00</strong>
+                </div>
+
+                <p class="observacao">
+                    Aceitamos cartão.
+                    Consulte as condições e a disponibilidade.
+                </p>
+
+                <a href="/contato/?servico=Trenzinho%20de%20lanches"
+                   class="botao-orcamento">
+                    Quero contratar
+                </a>
+
+            </article>
+
+            <!-- PROMOÇÃO PIPOCA -->
+
+            <article class="pacote">
+
+                <h3>Pipoca + Algodão doce</h3>
+
+                <div class="linha-preco">
+                    <span>2 horas</span>
+                    <strong>R$ 160,00</strong>
+                </div>
+
+                <div class="linha-preco">
+                    <span>3 horas</span>
+                    <strong>R$ 200,00</strong>
+                </div>
+
+                <div class="linha-preco">
+                    <span>4 horas</span>
+                    <strong>R$ 250,00</strong>
+                </div>
+
+                <div class="linha-preco">
+                    <span>5 horas</span>
+                    <strong>R$ 300,00</strong>
+                </div>
+
+                <p class="observacao">
+                    Para festas de até 100 pessoas.
+                    Aceitamos cartão.
+                    Poderá haver uma pequena taxa de deslocamento,
+                    dependendo da localização.
+                </p>
+
+                <a href="/contato/?servico=Pipoca%20e%20algodão%20doce"
+                   class="botao-orcamento">
+                    Quero contratar
+                </a>
+
+            </article>
+
+            <!-- PROMOÇÃO TOALHAS -->
+
+            <article class="pacote">
+
+                <h3>Locação de toalhas</h3>
+
+                <div class="linha-preco">
+                    <span>Valor por unidade</span>
+                    <strong>R$ 3,00</strong>
+                </div>
+
+                <p class="observacao">
+                    Toalhas de cetim para mesas de convidados.
+                    Medidas: 1,5 m x 1,5 m.
+                    Diversas cores disponíveis.
+                    Entregues lavadas e passadas.
+                </p>
+
+                <a href="/contato/?servico=Locação%20de%20toalhas%20de%20mesa"
+                   class="botao-orcamento">
+                    Quero contratar
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CONTATO FINAL -->
+
+    <section class="contato-final">
+
+        <h2>Monte seu evento do seu jeito!</h2>
+
+        <p>
+            Escolha os serviços que mais combinam com sua festa.
+            Nossa equipe está à disposição para preparar
+            um orçamento personalizado para você.
+        </p>
+
+        <a href="/contato/" class="botao-orcamento">
+            Solicite seu orçamento
+        </a>
+
+    </section>
+
+</div>
+
+<!-- JAVASCRIPT DOS FILTROS -->
+
+<script>
+
+    (() => {
+
+        const pagina = document.querySelector(".pagina-servicos");
+
+        const filtros = pagina.querySelectorAll(".filtro");
+
+        const servicos = pagina.querySelectorAll(".servico-card");
+
+        filtros.forEach(botao => {
+
+            botao.addEventListener("click", () => {
+
+                filtros.forEach(item => {
+                    item.classList.remove("ativo");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                botao.classList.add("ativo");
+                botao.setAttribute("aria-pressed", "true");
+
+                const categoria = botao.dataset.filtro;
+
+                servicos.forEach(servico => {
+
+                    servico.hidden = !(
+                        categoria === "todos" ||
+                        servico.dataset.categoria === categoria
+                    );
+
+                });
+
+            });
+
+        });
+
+    })();
+
+</script>
+
+{% endblock %}
