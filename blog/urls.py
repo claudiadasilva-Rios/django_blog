@@ -1,8 +1,9 @@
+
 from django.urls import path
 from django.views.generic import TemplateView
 
-
 urlpatterns = [
+
     path('', TemplateView.as_view(
         template_name='home.html'), name='home'),
 
@@ -17,8 +18,5 @@ urlpatterns = [
 
     path('contato/', TemplateView.as_view(
         template_name='contacts.html'), name='contato'),
-    path('galeria/',
-         TemplateView.as_view(template_name='galeria.html'),
-         name='galeria'
-         ),
+
 ]
