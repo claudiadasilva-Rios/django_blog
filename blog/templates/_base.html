@@ -1,51 +1,599 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>TNT Festas e Eventos</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon"
+          type="image/png"
+          href="{% static 'img/logo.png' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <style>
+
+        /* CABEÇALHO PRETO E DOURADO */
+
+        header.tnt-header {
+            width: 100% !important;
+            max-width: none !important;
+            background: #101010 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            border-bottom: 2px solid #d4af37;
+            box-sizing: border-box;
+        }
+
+        .tnt-header .tnt-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 10px 40px;
+            background: transparent !important;
+            box-sizing: border-box;
+            gap: 25px;
+        }
+
+        /* LOGOMARCA */
+
+        .tnt-header .tnt-header-logo {
+            display: block;
+            width: 150px !important;
+            height: 110px !important;
+            object-fit: contain !important;
+            margin: 0;
+        }
+
+        /* MENU PRINCIPAL */
+
+        .tnt-header .tnt-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            list-style: none;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tnt-header .tnt-menu li {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tnt-header .tnt-menu a {
+            position: relative;
+            color: #ffffff !important;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none !important;
+            padding: 12px 0;
+            transition: color 0.3s ease;
+        }
+
+        .tnt-header .tnt-menu a:hover {
+            color: #d4af37 !important;
+        }
+
+        .tnt-header .tnt-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .tnt-header .tnt-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* MENU MOBILE */
+
+        .tnt-header .tnt-menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .tnt-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            margin: 5px 0;
+            background: #d4af37;
+        }
+
+        /* WHATSAPP FLUTUANTE */
+
+        #whatsapp-tnt {
+            position: fixed !important;
+            bottom: 25px !important;
+            right: 25px !important;
+            z-index: 2147483647 !important;
+
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            background: #25D366 !important;
+            color: #ffffff !important;
+
+            padding: 15px 22px;
+            border-radius: 50px;
+
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none !important;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.30);
+
+            visibility: visible !important;
+            opacity: 1 !important;
+
+            transition: 0.3s ease;
+        }
+
+        #whatsapp-tnt:hover {
+            background: #128C7E !important;
+            transform: translateY(-4px);
+        }
+
+        #whatsapp-tnt svg {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            fill: white;
+        }
+
+        /* RESPONSIVIDADE DO CABEÇALHO */
+
+        @media (max-width: 1000px) {
+
+            .tnt-header .tnt-navbar {
+                flex-wrap: wrap;
+                padding: 10px 20px;
+                gap: 10px;
+            }
+
+            .tnt-header .tnt-header-logo {
+                width: 120px !important;
+                height: 85px !important;
+            }
+
+            .tnt-header .tnt-menu-toggle {
+                display: block;
+            }
+
+            .tnt-header .tnt-menu {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 0;
+                padding: 15px 0;
+                background: #101010;
+                border-top: 1px solid #40351c;
+            }
+
+            .tnt-header .tnt-menu.ativo {
+                display: flex;
+            }
+
+            .tnt-header .tnt-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .tnt-header .tnt-menu a {
+                display: block;
+                padding: 15px;
+            }
+
+        }
+
+        /* WHATSAPP NO CELULAR */
+
+        @media (max-width: 600px) {
+
+            #whatsapp-tnt {
+                bottom: 15px !important;
+                right: 15px !important;
+                width: 60px;
+                height: 60px;
+                padding: 12px;
+                box-sizing: border-box;
+            }
+
+            #whatsapp-tnt span {
+                display: none;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <header>
-        <nav>
-            <a href="/">
-                <img src="{% static 'img/logo.png' %}" class="logo" alt="TNT Festas e Eventos">
+    <!-- CABEÇALHO TNT FESTAS E EVENTOS -->
+
+    <header class="tnt-header">
+
+        <nav class="tnt-navbar">
+
+            <a href="/" class="tnt-marca">
+
+                <img src="{% static 'img/logo.png' %}"
+                     alt="TNT Festas e Eventos"
+                     class="tnt-header-logo">
+
             </a>
 
-            <ul>
+            <!-- BOTÃO DO MENU MOBILE -->
+
+            <button type="button"
+                    class="tnt-menu-toggle"
+                    id="tnt-menu-toggle"
+                    aria-label="Abrir menu"
+                    aria-controls="tnt-menu"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- MENU PRINCIPAL -->
+
+            <ul class="tnt-menu" id="tnt-menu">
+
                 <li><a href="/">Início</a></li>
+
                 <li><a href="/sobre/">Sobre nós</a></li>
+
                 <li><a href="/servicos/">Serviços</a></li>
+
+                <li><a href="/galeria/">Galeria</a></li>
+
                 <li><a href="/contato/">Contato</a></li>
-                <li>
-                    <a href="{% url 'galeria' %}">
-                        Galeria
-                    </a>
-                </li>
+
             </ul>
+
         </nav>
+
     </header>
 
+    <!-- FUNCIONAMENTO DO MENU MOBILE -->
+
+    <script>
+
+        (function () {
+
+            const menuBotao = document.getElementById(
+                'tnt-menu-toggle'
+            );
+
+            const menuTnt = document.getElementById(
+                'tnt-menu'
+            );
+
+            if (menuBotao && menuTnt) {
+
+                menuBotao.addEventListener('click', function () {
+
+                    const aberto = menuTnt.classList.toggle('ativo');
+
+                    menuBotao.classList.toggle('ativo', aberto);
+
+                    menuBotao.setAttribute('aria-expanded', aberto);
+
+                    menuBotao.setAttribute(
+                        'aria-label',
+                        aberto ? 'Fechar menu' : 'Abrir menu'
+                    );
+
+                });
+
+            }
+
+        })();
+
+    </script>
+
+
+    <!-- CONTEÚDO DAS PÁGINAS -->
+
     <main>
+
         {% block content %}
         {% endblock %}
+
     </main>
 
-    <footer>
-        <p>TNT Festas e Eventos</p>
-        <p>Todos os direitos reservados.</p>
+    <!-- RODAPÉ -->
 
-        <a href="https://www.instagram.com/tntfestaseeventos/">
-            Instagram
-        </a>
-    </footer>
+   
+
+        
+<!-- INÍCIO DO RODAPÉ -->
+
+<footer class="tnt-footer">
+
+    <div class="tnt-footer-container">
+
+        <!-- SOBRE A EMPRESA -->
+
+        <div class="tnt-footer-coluna">
+
+            <a href="/">
+                <img src="{% static 'img/logo.png' %}"
+                     class="tnt-footer-logo"
+                     alt="TNT Festas e Eventos">
+            </a>
+
+            <p>
+                Transformamos celebrações em momentos
+                inesquecíveis, com qualidade, carinho
+                e dedicação em cada detalhe.
+            </p>
+
+            <div class="tnt-redes-sociais">
+
+                <a href="https://www.instagram.com/tntfestaseeventos/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram da empresa">
+
+                    Instagram
+
+                </a>
+
+                <a href="https://wa.me/5521970025548"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="WhatsApp da empresa">
+
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MENU RÁPIDO -->
+
+        <div class="tnt-footer-coluna">
+
+            <h3>Links rápidos</h3>
+
+            <ul>
+
+                <li><a href="/">Início</a></li>
+
+                <li><a href="/sobre/">Sobre nós</a></li>
+
+                <li><a href="/servicos/">Nossos serviços</a></li>
+
+                <li><a href="/galeria/">Galeria de fotos</a></li>
+
+                <li><a href="/contato/">Contato</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- SERVIÇOS -->
+
+        <div class="tnt-footer-coluna">
+
+            <h3>Nossos serviços</h3>
+
+            <ul>
+
+                <li>
+                    <a href="/servicos/">Buffet completo</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Estações gastronômicas</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Trenzinho de lanches</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Brinquedos para festas</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Locação de toalhas</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Open bar</a>
+                </li>
+
+                <li>
+                    <a href="/servicos/">Equipe completa</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- CONTATOS -->
+
+        <div class="tnt-footer-coluna">
+
+            <h3>Fale conosco</h3>
+
+            <p>
+                📱 WhatsApp:
+                <a href="https://wa.me/5521970025548"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    (21) 97002-5548
+
+                </a>
+            </p>
+
+            <p>
+                📷
+                <a href="https://www.instagram.com/tntfestaseeventos/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    @tntfestaseeventos
+
+                </a>
+            </p>
+
+            <p>
+                📍 Consulte a disponibilidade
+                de atendimento para sua região.
+            </p>
+
+            <p>
+                💳 Aceitamos cartão.
+                Consulte nossas condições.
+            </p>
+
+            <a href="/contato/"
+               class="tnt-footer-orcamento">
+
+                Solicitar orçamento
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- FRASE DA EMPRESA -->
+
+    <div class="tnt-footer-frase">
+
+        Sua festa, nossa dedicação.
+        Seu momento, nossa inspiração.
+
+    </div>
+
+    <!-- DIREITOS AUTORAIS -->
+
+    <div class="tnt-footer-final">
+
+        <p>
+            &copy; {% now "Y" %} TNT Festas e Eventos.
+            Todos os direitos reservados.
+        </p>
+
+        <button type="button"
+                class="tnt-voltar-topo"
+                onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+
+            ↑ Voltar ao topo
+
+        </button>
+
+    </div>
+
+</footer>
+
+<!-- FIM DO RODAPÉ -->
+
+   
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+
+    <a id="whatsapp-tnt"
+       href="https://wa.me/5521970025548?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20TNT%20Festas%20e%20Eventos%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Fale conosco pelo WhatsApp">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <path d="M17.472 14.382c-.297-.149
+            -1.758-.867-2.03-.967-.273-.099
+            -.471-.148-.67.15-.197.297-.767
+            .966-.94 1.164-.173.199-.347.223
+            -.644.075-.297-.15-1.255-.463
+            -2.39-1.475-.883-.788-1.48-1.761
+            -1.653-2.059-.173-.297-.018-.458
+            .13-.606.134-.133.298-.347
+            .446-.52.149-.174.198-.298
+            .297-.497.099-.2.05-.373
+            -.025-.522-.075-.149-.669
+            -1.612-.916-2.207-.242-.579
+            -.487-.5-.669-.51-.173-.008
+            -.371-.01-.57-.01-.198 0
+            -.52.074-.792.372-.272.297
+            -1.04 1.016-1.04 2.479
+            s1.065 2.876 1.213 3.074
+            c.149.198 2.095 3.2 5.076
+            4.487.709.306 1.262.489
+            1.693.625.712.227 1.36.195
+            1.871.118.571-.085 1.758
+            -.719 2.006-1.413.248-.694
+            .248-1.289.173-1.413-.074
+            -.124-.272-.198-.57-.347
+            M12.05 21.785h-.004
+            a9.87 9.87 0 0 1-5.031
+            -1.378l-.361-.214-3.741.982
+            .998-3.648-.235-.374
+            a9.86 9.86 0 0 1-1.51-5.26
+            c.001-5.45 4.436-9.884
+            9.888-9.884a9.82 9.82
+            0 0 1 6.988 2.9
+            9.825 9.825 0 0 1
+            2.893 6.994c-.003 5.45
+            -4.437 9.884-9.885 9.884
+            M20.463 3.488A11.815
+            11.815 0 0 0 12.05 0
+            C5.495 0 .16 5.335
+            .157 11.892c0 2.096
+            .547 4.142 1.588 5.945
+            L.057 24l6.305-1.654
+            a11.882 11.882 0 0 0
+            5.683 1.448h.005
+            c6.554 0 11.89-5.335
+            11.893-11.893a11.821
+            11.821 0 0 0-3.48-8.413"/>
+
+        </svg>
+
+        <span>Fale conosco</span>
+
+    </a>
 
 </body>
 

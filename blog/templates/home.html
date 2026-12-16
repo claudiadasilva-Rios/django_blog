@@ -240,20 +240,35 @@
 
     <!-- BANNER PRINCIPAL -->
 
-    <section class="banner" id="inicio">
+   
+<!-- BANNER PRINCIPAL RESPONSIVO -->
 
-        <h1>Transformamos momentos em grandes celebrações</h1>
+<section class="tnt-banner">
 
-        <p>
-            Tudo o que você precisa para sua festa
-            em um só lugar!
-        </p>
+    <img src="{% static 'img/banner.jpg' %}"
+         alt="TNT Festas e Eventos"
+         class="tnt-banner-imagem">
 
-        <a href="#contato" class="botao">
-            Solicite seu orçamento
-        </a>
+</section>
 
-    </section>
+<!-- ÁREA DE APRESENTAÇÃO -->
+
+<section class="tnt-banner-texto">
+
+    <h1>
+        Transformamos momentos em grandes celebrações
+    </h1>
+
+    <p>
+        Tudo o que você precisa para sua festa em um só lugar!
+    </p>
+
+    <a href="/contato/" class="tnt-banner-botao">
+        Solicite seu orçamento
+    </a>
+
+</section>
+
 
     <!-- NOSSOS SERVIÇOS -->
 
@@ -439,34 +454,108 @@
 
     <!-- CONTATO -->
 
-    <section class="contato" id="contato">
+<!-- ÁREA DE SOLICITAÇÃO DE ORÇAMENTO -->
 
-        <h2>Vamos planejar sua próxima festa?</h2>
+<section class="tnt-chamada">
 
-        <p>
-            Entre em contato e solicite um orçamento personalizado.
+    <div class="tnt-chamada-conteudo">
+
+        <div class="tnt-ornamento">
+            <span></span>
+            ◆
+            <span></span>
+        </div>
+
+        <p class="tnt-chamada-subtitulo">
+            Seu evento merece o melhor
         </p>
 
-        <a href="https://wa.me/55DDDNUMERO"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="botao">
+        <h2>
+            Vamos transformar sua próxima festa
+            em um <strong>momento inesquecível?</strong>
+        </h2>
 
-            Solicitar orçamento pelo WhatsApp
+        <p class="tnt-chamada-descricao">
+            Conte com a TNT Festas e Eventos para
+            cuidar de cada detalhe da sua celebração.
+            Solicite um orçamento personalizado e
+            conheça todas as nossas possibilidades.
+        </p>
 
-        </a>
+        <div class="tnt-chamada-beneficios">
 
-        <div class="redes-sociais">
+            <span>✓ Atendimento personalizado</span>
 
-            <a href="https://www.instagram.com/tntfestaseeventos/"
+            <span>✓ Serviços completos</span>
+
+            <span>✓ Aceitamos cartão</span>
+
+        </div>
+
+        <!-- BOTÕES DE CONTATO -->
+
+        <div class="tnt-chamada-botoes">
+
+            <a href="/contato/"
+               class="tnt-btn-orcamento">
+
+                Solicitar orçamento
+
+            </a>
+
+            <a href="https://wa.me/5521970025548?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+               class="tnt-btn-whatsapp"
                target="_blank"
                rel="noopener noreferrer">
-                Instagram
+
+                Falar pelo WhatsApp
+
             </a>
 
         </div>
 
-    </section>
+        <!-- INSTAGRAM -->
+
+        <div class="tnt-chamada-instagram">
+
+            <a href="https://www.instagram.com/tntfestaseeventos/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <svg width="24" height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+
+                    <rect x="2" y="2"
+                          width="20" height="20"
+                          rx="5"/>
+
+                    <circle cx="12" cy="12" r="4.5"/>
+
+                    <circle cx="18" cy="6" r="1"
+                            fill="currentColor"/>
+
+                </svg>
+
+                @tntfestaseeventos
+
+            </a>
+
+            <p>
+                Acompanhe nossos eventos e novidades.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FIM DA ÁREA DE ORÇAMENTO -->
+
 
 </div>
 
