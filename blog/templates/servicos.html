@@ -822,4 +822,157 @@
 
 </script>
 
+<!-- INÍCIO DA PESQUISA TNT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const parametros = new URLSearchParams(window.location.search);
+    const termo = (parametros.get("q") || "").trim();
+
+    if (!termo) {
+        return;
+    }
+
+    function normalizar(texto) {
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    const palavras = normalizar(termo).split(" ");
+
+    const servicos = document.querySelectorAll(
+        ".pagina-servicos .servico-card"
+    );
+
+    const pacotes = document.querySelectorAll(
+        ".pagina-servicos .pacote"
+    );
+
+    let total = 0;
+    let totalPacotes = 0;
+
+    function corresponde(elemento) {
+
+        const texto = normalizar(elemento.textContent);
+
+        return palavras.every(function (palavra) {
+            return texto.includes(palavra);
+        });
+
+    }
+
+    function pesquisar() {
+
+        total = 0;
+        totalPacotes = 0;
+
+        servicos.forEach(function (servico) {
+
+            const encontrou = corresponde(servico);
+
+            if (encontrou) {
+
+                servico.style.removeProperty("display");
+
+                if (!servico.hidden) {
+                    total++;
+                }
+
+            } else {
+
+                servico.style.setProperty(
+                    "display", "none", "important"
+                );
+
+            }
+
+        });
+
+        pacotes.forEach(function (pacote) {
+
+            const encontrou = corresponde(pacote);
+
+            if (encontrou) {
+
+                pacote.style.removeProperty("display");
+                totalPacotes++;
+
+            } else {
+
+                pacote.style.setProperty(
+                    "display", "none", "important"
+                );
+
+            }
+
+        });
+
+        const promocoes = document.querySelector(
+            ".pagina-servicos .promocoes"
+        );
+
+        if (promocoes) {
+
+            if (totalPacotes === 0) {
+
+                promocoes.style.setProperty(
+                    "display", "none", "important"
+                );
+
+            } else {
+
+                promocoes.style.removeProperty("display");
+
+            }
+
+        }
+
+        mensagem.textContent = total + totalPacotes > 0
+            ? 'Resultados para "' + termo + '": ' +
+              (total + totalPacotes) + ' encontrado(s).'
+            : 'Nenhum resultado encontrado para "' + termo + '".';
+
+    }
+
+    const grid = document.querySelector(
+        ".pagina-servicos .servicos-grid"
+    );
+
+    if (!grid) {
+        return;
+    }
+
+    const mensagem = document.createElement("p");
+
+    mensagem.className = "subtitulo";
+    mensagem.setAttribute("role", "status");
+
+    grid.before(mensagem);
+
+    pesquisar();
+
+    document.querySelectorAll(".pagina-servicos .filtro")
+        .forEach(function (botao) {
+
+            botao.addEventListener("click", function () {
+                pesquisar();
+            });
+
+        });
+
+    mensagem.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+</script>
+
+<!-- FIM DA PESQUISA TNT -->
+
 {% endblock %}

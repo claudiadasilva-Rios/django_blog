@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -7,20 +6,15 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>TNT Festas e Eventos</title>
 
-    <link rel="icon"
-          type="image/png"
-          href="{% static 'img/logo.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
 
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <style>
-
         /* CABEÇALHO PRETO E DOURADO */
 
         header.tnt-header {
@@ -148,7 +142,7 @@
             font-weight: bold;
             text-decoration: none !important;
 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.30);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.30);
 
             visibility: visible !important;
             opacity: 1 !important;
@@ -233,6 +227,91 @@
 
         }
 
+        /* INÍCIO DA PESQUISA TNT */
+
+        .tnt-header .tnt-pesquisa {
+            position: relative;
+        }
+
+        .tnt-header .tnt-pesquisa-lupa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            background: transparent;
+            padding: 8px;
+            cursor: pointer;
+            list-style: none;
+            transition: color 0.3s ease;
+        }
+
+        .tnt-header .tnt-pesquisa-lupa::-webkit-details-marker {
+            display: none;
+        }
+
+        .tnt-header .tnt-pesquisa-lupa:hover {
+            color: #ffffff;
+        }
+
+        .tnt-header .tnt-pesquisa-form {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 320px;
+            padding: 12px;
+            background: #101010;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 99999;
+        }
+
+        .tnt-header .tnt-pesquisa details:not([open]) .tnt-pesquisa-form {
+            display: none;
+        }
+
+        .tnt-header .tnt-pesquisa-form input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #101010;
+            font-size: 14px;
+        }
+
+        .tnt-header .tnt-pesquisa-form button {
+            background: #d4af37;
+            color: #101010;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 14px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tnt-header .tnt-pesquisa-form button:hover {
+            background: #f1d675;
+        }
+
+        @media (max-width: 1000px) {
+
+            .tnt-header .tnt-pesquisa-form {
+                position: static;
+                width: 100%;
+                max-width: 360px;
+                margin: 10px auto;
+            }
+
+        }
+
+        /* FIM DA PESQUISA TNT */
     </style>
 
 </head>
@@ -247,20 +326,14 @@
 
             <a href="/" class="tnt-marca">
 
-                <img src="{% static 'img/logo.png' %}"
-                     alt="TNT Festas e Eventos"
-                     class="tnt-header-logo">
+                <img src="{% static 'img/logo.png' %}" alt="TNT Festas e Eventos" class="tnt-header-logo">
 
             </a>
 
             <!-- BOTÃO DO MENU MOBILE -->
 
-            <button type="button"
-                    class="tnt-menu-toggle"
-                    id="tnt-menu-toggle"
-                    aria-label="Abrir menu"
-                    aria-controls="tnt-menu"
-                    aria-expanded="false">
+            <button type="button" class="tnt-menu-toggle" id="tnt-menu-toggle" aria-label="Abrir menu"
+                aria-controls="tnt-menu" aria-expanded="false">
 
                 <span></span>
                 <span></span>
@@ -281,6 +354,40 @@
                 <li><a href="/galeria/">Galeria</a></li>
 
                 <li><a href="/contato/">Contato</a></li>
+
+                <!-- PESQUISA TNT -->
+
+                <li class="tnt-pesquisa">
+
+                    <details id="tnt-pesquisa-detalhes">
+
+                        <summary class="tnt-pesquisa-lupa" aria-label="Pesquisar serviços">
+
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="M16 16L21 21" />
+
+                            </svg>
+
+                        </summary>
+
+                        <form action="{% url 'servicos' %}" method="GET" class="tnt-pesquisa-form">
+
+                            <input type="search" name="q" placeholder="Pesquisar serviços..."
+                                aria-label="Pesquisar serviços" required>
+
+                            <button type="submit">
+                                Buscar
+                            </button>
+
+                        </form>
+
+                    </details>
+
+                </li>
+
 
             </ul>
 
@@ -337,48 +444,148 @@
 
     <!-- RODAPÉ -->
 
-   
 
-        
-<!-- INÍCIO DO RODAPÉ -->
 
-<footer class="tnt-footer">
 
-    <div class="tnt-footer-container">
+    <!-- INÍCIO DO RODAPÉ -->
 
-        <!-- SOBRE A EMPRESA -->
+    <footer class="tnt-footer">
 
-        <div class="tnt-footer-coluna">
+        <div class="tnt-footer-container">
 
-            <a href="/">
-                <img src="{% static 'img/logo.png' %}"
-                     class="tnt-footer-logo"
-                     alt="TNT Festas e Eventos">
-            </a>
+            <!-- SOBRE A EMPRESA -->
 
-            <p>
-                Transformamos celebrações em momentos
-                inesquecíveis, com qualidade, carinho
-                e dedicação em cada detalhe.
-            </p>
+            <div class="tnt-footer-coluna">
 
-            <div class="tnt-redes-sociais">
-
-                <a href="https://www.instagram.com/tntfestaseeventos/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Instagram da empresa">
-
-                    Instagram
-
+                <a href="/">
+                    <img src="{% static 'img/logo.png' %}" class="tnt-footer-logo" alt="TNT Festas e Eventos">
                 </a>
 
-                <a href="https://wa.me/5521970025548"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="WhatsApp da empresa">
+                <p>
+                    Transformamos celebrações em momentos
+                    inesquecíveis, com qualidade, carinho
+                    e dedicação em cada detalhe.
+                </p>
 
-                    WhatsApp
+                <div class="tnt-redes-sociais">
+
+                    <a href="https://www.instagram.com/tntfestaseeventos/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram da empresa">
+
+                        Instagram
+
+                    </a>
+
+                    <a href="https://wa.me/5521970025548" target="_blank" rel="noopener noreferrer"
+                        aria-label="WhatsApp da empresa">
+
+                        WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MENU RÁPIDO -->
+
+            <div class="tnt-footer-coluna">
+
+                <h3>Links rápidos</h3>
+
+                <ul>
+
+                    <li><a href="/">Início</a></li>
+
+                    <li><a href="/sobre/">Sobre nós</a></li>
+
+                    <li><a href="/servicos/">Nossos serviços</a></li>
+
+                    <li><a href="/galeria/">Galeria de fotos</a></li>
+
+                    <li><a href="/contato/">Contato</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- SERVIÇOS -->
+
+            <div class="tnt-footer-coluna">
+
+                <h3>Nossos serviços</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="/servicos/">Buffet completo</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Estações gastronômicas</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Trenzinho de lanches</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Brinquedos para festas</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Locação de toalhas</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Open bar</a>
+                    </li>
+
+                    <li>
+                        <a href="/servicos/">Equipe completa</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- CONTATOS -->
+
+            <div class="tnt-footer-coluna">
+
+                <h3>Fale conosco</h3>
+
+                <p>
+                    📱 WhatsApp:
+                    <a href="https://wa.me/5521970025548" target="_blank" rel="noopener noreferrer">
+
+                        (21) 97002-5548
+
+                    </a>
+                </p>
+
+                <p>
+                    📷
+                    <a href="https://www.instagram.com/tntfestaseeventos/" target="_blank" rel="noopener noreferrer">
+
+                        @tntfestaseeventos
+
+                    </a>
+                </p>
+
+                <p>
+                    📍 Consulte a disponibilidade
+                    de atendimento para sua região.
+                </p>
+
+                <p>
+                    💳 Aceitamos cartão.
+                    Consulte nossas condições.
+                </p>
+
+                <a href="/contato/" class="tnt-footer-orcamento">
+
+                    Solicitar orçamento
 
                 </a>
 
@@ -386,161 +593,45 @@
 
         </div>
 
-        <!-- MENU RÁPIDO -->
+        <!-- FRASE DA EMPRESA -->
 
-        <div class="tnt-footer-coluna">
+        <div class="tnt-footer-frase">
 
-            <h3>Links rápidos</h3>
-
-            <ul>
-
-                <li><a href="/">Início</a></li>
-
-                <li><a href="/sobre/">Sobre nós</a></li>
-
-                <li><a href="/servicos/">Nossos serviços</a></li>
-
-                <li><a href="/galeria/">Galeria de fotos</a></li>
-
-                <li><a href="/contato/">Contato</a></li>
-
-            </ul>
+            Sua festa, nossa dedicação.
+            Seu momento, nossa inspiração.
 
         </div>
 
-        <!-- SERVIÇOS -->
+        <!-- DIREITOS AUTORAIS -->
 
-        <div class="tnt-footer-coluna">
+        <div class="tnt-footer-final">
 
-            <h3>Nossos serviços</h3>
+            <p>
+                &copy; {% now "Y" %} TNT Festas e Eventos.
+                Todos os direitos reservados.
+            </p>
 
-            <ul>
+            <button type="button" class="tnt-voltar-topo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
 
-                <li>
-                    <a href="/servicos/">Buffet completo</a>
-                </li>
+                ↑ Voltar ao topo
 
-                <li>
-                    <a href="/servicos/">Estações gastronômicas</a>
-                </li>
-
-                <li>
-                    <a href="/servicos/">Trenzinho de lanches</a>
-                </li>
-
-                <li>
-                    <a href="/servicos/">Brinquedos para festas</a>
-                </li>
-
-                <li>
-                    <a href="/servicos/">Locação de toalhas</a>
-                </li>
-
-                <li>
-                    <a href="/servicos/">Open bar</a>
-                </li>
-
-                <li>
-                    <a href="/servicos/">Equipe completa</a>
-                </li>
-
-            </ul>
+            </button>
 
         </div>
 
-        <!-- CONTATOS -->
+    </footer>
 
-        <div class="tnt-footer-coluna">
+    <!-- FIM DO RODAPÉ -->
 
-            <h3>Fale conosco</h3>
 
-            <p>
-                📱 WhatsApp:
-                <a href="https://wa.me/5521970025548"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    (21) 97002-5548
-
-                </a>
-            </p>
-
-            <p>
-                📷
-                <a href="https://www.instagram.com/tntfestaseeventos/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    @tntfestaseeventos
-
-                </a>
-            </p>
-
-            <p>
-                📍 Consulte a disponibilidade
-                de atendimento para sua região.
-            </p>
-
-            <p>
-                💳 Aceitamos cartão.
-                Consulte nossas condições.
-            </p>
-
-            <a href="/contato/"
-               class="tnt-footer-orcamento">
-
-                Solicitar orçamento
-
-            </a>
-
-        </div>
-
-    </div>
-
-    <!-- FRASE DA EMPRESA -->
-
-    <div class="tnt-footer-frase">
-
-        Sua festa, nossa dedicação.
-        Seu momento, nossa inspiração.
-
-    </div>
-
-    <!-- DIREITOS AUTORAIS -->
-
-    <div class="tnt-footer-final">
-
-        <p>
-            &copy; {% now "Y" %} TNT Festas e Eventos.
-            Todos os direitos reservados.
-        </p>
-
-        <button type="button"
-                class="tnt-voltar-topo"
-                onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-
-            ↑ Voltar ao topo
-
-        </button>
-
-    </div>
-
-</footer>
-
-<!-- FIM DO RODAPÉ -->
-
-   
 
     <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
 
     <a id="whatsapp-tnt"
-       href="https://wa.me/5521970025548?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20TNT%20Festas%20e%20Eventos%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Fale conosco pelo WhatsApp">
+        href="https://wa.me/5521970025548?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20TNT%20Festas%20e%20Eventos%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+        target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
 
-        <svg viewBox="0 0 24 24"
-             aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
 
             <path d="M17.472 14.382c-.297-.149
             -1.758-.867-2.03-.967-.273-.099
@@ -587,7 +678,7 @@
             5.683 1.448h.005
             c6.554 0 11.89-5.335
             11.893-11.893a11.821
-            11.821 0 0 0-3.48-8.413"/>
+            11.821 0 0 0-3.48-8.413" />
 
         </svg>
 
